@@ -1,0 +1,114 @@
+{
+  "mode": "maintenance",
+
+  "branding": {
+    "name": "Specchio Films",
+    "logo": "logos/SPECCHIO_LOGOFILES_01-05.png",
+    "logo_lg": "images/SPECCHIO_LOGOFILES-02.png"
+  },
+
+  "social": {
+    "instagram": {
+      "label": "@specchiofilms",
+      "url": "https://instagram.com/specchiofilms"
+    },
+    "vimeo": {
+      "label": "Vimeo",
+      "url": "https://vimeo.com/specchiofilms"
+    }
+  },
+
+  "navigation": [
+    {
+      "label": "Films",
+      "target": "films"
+    },
+    {
+      "label": "Services",
+      "target": "services"
+    },
+    {
+      "label": "In Development",
+      "target": "development"
+    },
+    {
+      "label": "Information",
+      "target": "information"
+    }
+  ],
+
+  "maintenance": {
+    "description": "SPECCHIO FILMS is a production company developing narrative, documentary, and branded work driven by human stories. Our aim is to craft films that resonate emotionally while provoking thought and dialogue.",
+    "email": "info@specchiofilms.com",
+    "location": "Based in London",
+    "status": "Website under construction",
+    "copyright": "© 2026 Specchio Films"
+  },
+
+  "hero": {
+    "slides": [
+      {
+        "image": "images/DIGI_HOR_EMM.png"
+      },
+      {
+        "image": "images/Kayayo_InDevelopment_Web_1920x1080.png"
+      }
+    ]
+  },
+
+  "projects": [
+    {
+      "title": "VOICES OF DENIM",
+      "type": "Documentary, 2026",
+      "section": "films",
+      "image": "images/DIGI_HOR_EMM.png",
+      "slug": "voices-of-denim",
+      "logline": "Thirty creatives, seventeen countries, one fabric.",
+      "synopsis": "Commissioned by Levi's with the Afro Fashion Association, Voices of Denim follows thirty BIPOC creatives connected to Milan as they reinterpret denim through their roots, heritage and craft. The film premiered during Milan Fashion Week in September 2026, was featured in Vogue Italia, and screened in London at Reference Point."
+    },
+    {
+      "title": "GRASSROOT",
+      "type": "Short documentary",
+      "section": "films",
+      "image": "images/grossroot.png",
+      "slug": "grassroot",
+      "logline": "In one of Ghana's oldest neighbourhoods, a drum is a language, and one man is determined the next generation will know how to hear it.",
+      "synopsis": "In Jamestown, Accra, drummer and dancer Joe passes his culture on the only way he knows how: beat by beat, to the children who gather around him. Told through natural sound alone, with no score and no narration, Grassroot is an intimate portrait of what it takes to keep something alive from the ground up."
+    },
+    {
+      "title": "BLUE",
+      "type": "Visual poem",
+      "section": "films",
+      "image": "images/blue.png",
+      "slug": "blue",
+      "logline": "Brown skin into the waves, blue like the sky.",
+      "synopsis": "Shot on a beach in Ghana, Blue follows children diving into the sea as a filmmaker slowly becomes one of them. A visual poem about freedom, innocence and choosing who you want to be, with words by Anna Osei."
+    },
+    {
+      "title": "BATED BREATH",
+      "type": "Short Film",
+      "section": "films",
+      "image": "images/bated.png",
+      "slug": "bated-breath",
+      "logline": "A final conversation, one breath at a time.",
+      "synopsis": "Dawn and Sam sit on opposite sides of a couch, suffocated by everything left unsaid. Moving between real time and memory, Bated Breath is a poetic short about the final moments of a relationship, and the quiet courage it takes to let go."
+    },
+    {
+      "title": "KAYAYO",
+      "type": "Short Film, Coming Soon",
+      "section": "development",
+      "image": "images/Kayayo_InDevelopment_Web_1920x1080.png",
+      "slug": "kayayo",
+      "logline": "In the deafening chaos of Accra's markets, a deaf girl dreaming of a better life depends on her older sister. One night by the sea, her wish comes at a heartbreaking cost.",
+      "synopsis": " Kayayo follows two sisters working as kayayei, the head porters who carry other people's loads through Accra's markets. Shaped by fieldwork with kayayei and a school for the deaf, and cast with non actors from the same communities, it is a story about survival, sisterhood and being heard in a world that doesn't listen. Produced by Tobi Kyeremateng, shooting in Accra in 2027."
+    }
+  ],
+
+  "contact": {
+    "description": "Specchio Films is a production company developing narrative, documentary and branded work driven by human stories. Our aim is to craft films that resonate emotionally while provoking thought and dialogue.",
+    "email": "info@specchiofilms.com",
+    "location": "London",
+    "instagram": "https://instagram.com/specchiofilms"
+  }
+
+}

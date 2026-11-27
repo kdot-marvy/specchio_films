@@ -1,0 +1,167 @@
+/* =========================
+   Hero
+========================= */
+
+.project-hero {
+    margin-top: 90px;
+
+    width: 100%;
+    height: 70vh;
+
+    overflow: hidden;
+}
+
+.project-hero img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+/* =========================
+   Content
+========================= */
+
+.project-content {
+    width: 100%;
+    max-width: 1400px;
+
+    margin: 0 auto;
+
+    padding: 6rem var(--page-padding);
+}
+
+.project-content-inner {
+    max-width: 900px;
+}
+
+.project-type {
+    display: block;
+
+    margin-bottom: 1rem;
+
+    font-size: 0.85rem;
+
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+
+    color: #777;
+}
+
+.project-content h1 {
+    margin-bottom: 2rem;
+
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+}
+
+.project-logline {
+    max-width: 800px;
+
+    margin-bottom: 3rem;
+
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    line-height: 1.5;
+
+    color: #222;
+}
+
+.project-synopsis {
+    max-width: 800px;
+}
+
+.project-synopsis p {
+    font-size: 1rem;
+    line-height: 1.9;
+
+    color: #444;
+}
+
+/* =========================
+   Credits
+========================= */
+
+.project-details {
+    margin-top: 5rem;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 2rem;
+}
+
+.detail-item span {
+    display: block;
+
+    margin-bottom: .5rem;
+
+    font-size: .75rem;
+
+    text-transform: uppercase;
+    letter-spacing: .15em;
+
+    color: #777;
+}
+
+.detail-item p {
+    font-size: 1rem;
+    color: #111;
+}
+
+/* =========================
+   Gallery
+========================= */
+
+.project-gallery {
+    margin-top: 6rem;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 2rem;
+}
+
+.project-gallery img {
+    width: 100%;
+
+    display: block;
+
+    border-radius: 8px;
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 768px) {
+
+    .project-hero {
+        height: 40vh;
+    }
+
+    .project-content {
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+    }
+
+    .project-content h1 {
+        font-size: clamp(2.5rem, 12vw, 4rem);
+    }
+
+    .project-logline {
+        font-size: 1.15rem;
+    }
+
+    .project-details {
+        grid-template-columns: 1fr;
+    }
+
+    .project-gallery {
+        grid-template-columns: 1fr;
+    }
+
+}

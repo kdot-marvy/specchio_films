@@ -1,0 +1,582 @@
+
+
+:root {
+    --page-padding: clamp(1rem, 3vw, 2rem);
+    --content-width: 1600px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #eeece4;
+    color: #111;
+    font-family: "Space Grotesk", sans-serif;
+}
+
+.heroSwiper,
+.section-header,
+.development-grid {
+    max-width: var(--content-width);
+    margin-inline: auto;
+}
+
+
+/* Header */
+
+#navigation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+#navigation nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 4rem;
+    height: 90px;
+
+    background: rgba(238, 236, 228, 0.95);
+    backdrop-filter: blur(10px);
+}
+
+#navigation h1 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+
+    list-style: none;
+}
+
+.nav-menu a {
+    color: #111;
+    text-decoration: none;
+
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+
+    position: relative;
+}
+
+.nav-menu a::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+
+    width: 100%;
+    height: 1px;
+
+    background: #111;
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition: transform 0.3s ease;
+}
+
+.nav-menu a:hover::after,
+.nav-menu a.active::after {
+    transform: scaleX(1);
+}
+
+/* ===== LOGO ===== */
+.nav-logo {
+    display: flex;
+    align-items: center;
+
+}
+
+.nav-logo img {
+    height: 40px;
+    width: auto;
+
+}
+
+/* Vertical Page Swiper */
+
+.pageSwiper {
+    width: 100%;
+    height: 100vh;
+}
+
+/* Hero Carousel */
+
+.heroSwiper {
+    margin-top: 90px;
+    height: calc(100vh - 120px);
+    width: calc(100vw - 100px);
+}
+
+
+.heroSwiper img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Sections */
+
+.section {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center !important;    
+    align-items: center;
+    padding-top: 90px;
+     padding-inline: var(--page-padding);
+}
+
+.section-header {
+    width: 100%;
+    margin-bottom: 3rem;
+}
+
+.section-header h2 {
+    font-size: 3rem;
+    font-weight: 400;
+
+    text-align: left;
+}
+
+/* Swiper Pagination */
+
+.swiper-pagination-bullet {
+    background: #111;
+    opacity: 0.4;
+}
+
+.swiper-pagination-bullet-active {
+    opacity: 1;
+}
+
+/* Responsive */
+
+/* Hamburger Button (Hidden on Desktop) */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1002;
+}
+
+.nav-toggle span {
+    display: block;
+    width: 100%;
+    height: 1.5px;
+    background: #111;
+    transition: transform 0.3s ease;
+    transform-origin: center;
+}
+
+/* Animate 2 lines into an X */
+.nav-toggle.is-open span:first-child {
+    transform: translateY(3.75px) rotate(45deg);
+}
+
+.nav-toggle.is-open span:last-child {
+    transform: translateY(-3.75px) rotate(-45deg);
+}
+
+/* ===== HERO PAGINATION (Desktop) ===== */
+.heroSwiper .swiper-pagination {
+    bottom: 16px;
+}
+
+.heroSwiper .swiper-pagination-bullet {
+    width: 7px;
+    height: 7px;
+    background: #111;
+    opacity: 0.25;
+    margin: 0 6px !important;
+    transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+}
+
+.heroSwiper .swiper-pagination-bullet:hover {
+    opacity: 0.6;
+}
+
+.heroSwiper .swiper-pagination-bullet-active {
+    opacity: 1;
+    transform: scale(1.3);
+}
+
+
+/* Mobile Responsive Header */
+@media (max-width: 768px) {
+    :root {
+        --page-padding: 1.5rem;
+    }
+
+    #navigation nav {
+        padding: 0 1.5rem;
+        height: 75px; /* Slightly sleeker for mobile */
+    }
+
+    .nav-logo {
+        z-index: 1002; /* Keeps logo visible above the overlay */
+    }
+
+    .nav-logo img {
+        height: 32px;
+    }
+
+    .nav-toggle {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        inset: 0; /* Fullscreen overlay */
+        height: 100dvh;
+        background: #eeece4;
+        
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+        
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+        z-index: 1001;
+    }
+
+    .nav-menu.is-open {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .nav-menu a {
+        font-size: 1.75rem;
+        letter-spacing: 0.1em;
+    }
+
+
+    .section {
+        padding-top: 75px;
+        padding-inline: var(--page-padding);
+    }
+
+    .section-header h2 {
+        font-size: 2.25rem;
+    }
+
+    /* Unlock vertical height so the page scrolls naturally */
+    .pageSwiper {
+        height: auto;
+        overflow: visible;
+    }
+
+    .pageSwiper > .swiper-wrapper {
+        display: block; /* Overrides Swiper's flex row/column lock */
+        height: auto;
+    }
+
+    .pageSwiper > .swiper-wrapper > .swiper-slide {
+        height: auto;
+        width: 100%;
+    }
+
+    .heroSwiper {
+        margin-top: 75px; /* Flush directly beneath the fixed header */
+        width: 100%;
+        height: 62dvh; /* Generous theatrical stage height */
+        min-height: 380px;
+        max-height: 560px;
+        background: #111; /* Dark letterbox stage so posters/stills pop without cropping */
+        border-bottom: 1px solid rgba(17, 17, 17, 0.12);
+    }
+
+    .heroSwiper .swiper-slide {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 1.5rem 1rem 2.75rem; /* Keeps image clear of the bottom dots */
+    }
+
+    .heroSwiper img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain; /* 100% of the artwork stays visible */
+    }
+
+    /* Crisp white pagination dots on the dark stage */
+    .heroSwiper .swiper-pagination {
+        bottom: 14px;
+    }
+
+    .heroSwiper .swiper-pagination-bullet {
+        background: #eeece4;
+        opacity: 0.35;
+        width: 6px;
+        height: 6px;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .heroSwiper .swiper-pagination-bullet-active {
+        opacity: 1;
+        transform: scale(1.25);
+    }
+
+    /* Mobile Sections (Films & In Development) */
+    .section {
+        height: auto;
+        min-height: auto;
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+        padding-inline: var(--page-padding);
+        scroll-margin-top: 75px; /* Prevents fixed header from covering section titles */
+    }
+
+    .section-header {
+        margin-bottom: 2rem;
+    }
+
+    .section-header h2 {
+        font-size: 2rem;
+    }
+
+    /* Single-column clean card stack */
+    .development-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .project-image {
+        min-height: auto; /* Lets aspect-ratio: 16 / 9 control height cleanly */
+    }
+
+    .project-info {
+        padding-top: 0.75rem;
+    }
+}
+
+
+
+.development-grid {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 1.5rem;
+}
+
+.development-item {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    max-width: 1000px;
+}
+.project-image {
+    aspect-ratio: 16 / 9;
+    min-height: 200px;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.development-item:hover img {
+    transform: scale(1.05);
+}
+
+.project-info {
+    padding-top: 1rem;
+}
+
+.project-info h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.project-info p {
+    margin-top: .35rem;
+
+    font-size: .75rem;
+
+    color: #777;
+    letter-spacing: .12em;
+}
+
+.project-info h3::after {
+    content: "";
+    display: block;
+
+    width: 0;
+    height: 1px;
+
+    background: #111;
+
+    transition: width .3s ease;
+}
+
+.development-item:hover h3::after {
+    width: 100%;
+}
+
+
+/* ===== CONTACT SECTION ===== */
+.contact-grid {
+    width: 100%;
+    max-width: var(--content-width);
+    margin-inline: auto;
+
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 5rem;
+    align-items: start;
+}
+
+.contact-bio p {
+    font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+    line-height: 1.55;
+    font-weight: 400;
+    max-width: 540px;
+}
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.contact-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.contact-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #777;
+}
+
+.contact-link,
+.contact-block p {
+    font-size: 1.1rem;
+    color: #111;
+    text-decoration: none;
+}
+
+.contact-link {
+    position: relative;
+    width: fit-content;
+}
+
+.contact-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 1px;
+    background: #111;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.contact-link:hover::after {
+    transform: scaleX(1);
+}
+
+.contact-socials {
+    display: flex;
+    gap: 1.75rem;
+}
+
+.contact-socials a {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #111;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.25s ease;
+}
+
+.contact-socials a:hover {
+    border-bottom-color: #111;
+}
+
+/* Barra copyright discreta in fondo */
+.contact-bottom {
+    position: absolute;
+    bottom: 0;
+    left: var(--page-padding);
+    right: var(--page-padding);
+    
+    max-width: var(--content-width);
+    margin-inline: auto;
+    padding-block: 1.5rem;
+    border-top: 1px solid rgba(17, 17, 17, 0.15);
+
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #777;
+}
+
+.contact-section {
+    position: relative; /* Anchors the bottom copyright bar */
+}
+
+/* ===== CONTACT MOBILE ===== */
+@media (max-width: 768px) {
+    .contact-section {
+        border-top: 1px solid rgba(17, 17, 17, 0.12);
+        padding-bottom: 2rem;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .contact-bio p {
+        font-size: 1.1rem;
+    }
+
+    .contact-bottom {
+        position: static;
+        margin-top: 3.5rem;
+        padding-bottom: 0;
+        flex-direction: column;
+        gap: 0.4rem;
+    }
+}
